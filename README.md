@@ -6,7 +6,7 @@ A steam train crosses a high stone viaduct at blue hour. The camera begins at a 
 
 ## One mathematical function
 
-[Play the single-function version](https://gokayfem.github.io/winter-mail/function/) · [Read the GLSL](function/winter-mail.glsl) · [Usage and coordinate system](function/)
+[Play the single-function version](https://gokayfem.github.io/winter-mail/function/) · [Read the GLSL](winter-mail-function.glsl) · [Usage and coordinate system](function/)
 
 The separate function `vec3 winterMail(vec3 xyt)` computes RGB from two screen coordinates and time. It implements the six camera moves, train geometry, lighting and smoke with local math and GLSL built-ins. It requires no scene assets or previous frames.
 

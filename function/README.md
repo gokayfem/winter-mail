@@ -1,6 +1,6 @@
 # Winter Mail in one function
 
-[Play](https://gokayfem.github.io/winter-mail/function/) · [See the chimney at 7.6 seconds](https://gokayfem.github.io/winter-mail/function/?t=7.6) · [Read the function](winter-mail.glsl) · [Raw GLSL](https://raw.githubusercontent.com/gokayfem/winter-mail/main/function/winter-mail.glsl)
+[Play](https://gokayfem.github.io/winter-mail/function/) · [See the chimney at 7.6 seconds](https://gokayfem.github.io/winter-mail/function/?t=7.6) · [Read the function](../winter-mail-function.glsl) · [Raw GLSL](https://raw.githubusercontent.com/gokayfem/winter-mail/main/winter-mail-function.glsl)
 
 ```glsl
 vec3 winterMail(vec3 xyt)
@@ -18,7 +18,7 @@ The function traces the camera ray through analytic solids, solves the connectin
 
 ## Use it in a fragment shader
 
-Use GLSL ES 3.00 with high precision floats and integers. Paste [winter-mail.glsl](winter-mail.glsl) unmodified above your entry point. For a Shadertoy Image tab set all four channels to None and append this adapter.
+Use GLSL ES 3.00 with high precision floats and integers. Paste [winter-mail.glsl](../winter-mail-function.glsl) unmodified above your entry point. For a Shadertoy Image tab set all four channels to None and append this adapter.
 
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {

@@ -3,7 +3,7 @@
 export async function createRenderer(canvas, progress) {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false });
   if (!gl) throw new Error("This demo needs a browser with WebGL 2.");
-  const response = await fetch(new URL("./winter-mail.glsl", import.meta.url));
+  const response = await fetch(new URL("../winter-mail-function.glsl", import.meta.url));
   if (!response.ok) throw new Error("Could not fetch the GLSL function.");
   const source = await response.text();
   progress("Compiling winterMail(x, y, t)");
