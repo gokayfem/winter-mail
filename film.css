@@ -1,0 +1,241 @@
+:root {
+  color-scheme: dark;
+  background: #05090e;
+  color: #fff;
+  font:
+    14px/1.35 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  --accent: #ffdab0;
+  --side: clamp(16px, 3.4vw, 64px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #05090e;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: min(100vw, 177.777778vh);
+  height: auto;
+  aspect-ratio: 16/9;
+  cursor: pointer;
+  outline: 0;
+  touch-action: manipulation;
+}
+@supports (height: 100dvh) {
+  canvas {
+    width: min(100vw, 177.777778dvh);
+  }
+}
+header,
+.bar {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: max(var(--side), env(safe-area-inset-left))
+    max(var(--side), env(safe-area-inset-right));
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+header {
+  top: 0;
+  justify-content: space-between;
+  padding-top: max(clamp(18px, 4vh, 44px), env(safe-area-inset-top));
+  padding-bottom: 7vh;
+  background: linear-gradient(#02070ec2, transparent);
+}
+h1 {
+  font:
+    normal clamp(22px, 2.3vw, 40px)/1.13 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-shadow: 0 2px 15px #08102255;
+}
+a,
+button,
+input {
+  pointer-events: auto;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+.fill {
+  fill: currentColor;
+  stroke: none;
+}
+a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f2f5f8;
+  text-decoration: none;
+  padding-block: 10px;
+}
+a svg {
+  width: 18px;
+  color: var(--accent);
+}
+#status {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  max-width: 80%;
+  font-size: 14px;
+  color: #ccd9e9;
+}
+#status strong {
+  font-weight: 400;
+}
+#status span {
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  border: 1.5px solid #fff3;
+  border-top-color: var(--accent);
+  animation: spin 0.7s linear infinite;
+}
+#status.error span {
+  display: none;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bar {
+  bottom: 0;
+  padding-bottom: max(env(safe-area-inset-bottom), clamp(16px, 3.9vh, 44px));
+  padding-top: 10vh;
+  gap: clamp(8px, 1.3vw, 25px);
+  background: linear-gradient(transparent, #02070ed9);
+}
+.bar,
+output,
+.total {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#play {
+  margin-left: -7px;
+}
+#full {
+  margin-right: -6px;
+}
+[hidden],
+.running,
+.quiet,
+.exit,
+.playing .paused,
+.muted .loud,
+:fullscreen .enter {
+  display: none !important;
+}
+.playing .running,
+.muted .quiet,
+:fullscreen .exit {
+  display: block !important;
+}
+input {
+  --progress: 0%;
+  margin: 0;
+  min-width: 28px;
+  flex: 1;
+  appearance: none;
+  height: 42px;
+  background: linear-gradient(to right, var(--accent) var(--progress), #e8f1ff52 var(--progress))
+    center/100% 3px no-repeat;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #08081268;
+  background: var(--accent);
+}
+input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+a:hover,
+button:hover {
+  color: var(--accent);
+}
+.playing.faded header,
+.playing.faded .bar {
+  opacity: 0;
+}
+.playing.faded :is(a, input, button) {
+  pointer-events: none;
+}
+.playing.faded canvas {
+  cursor: none;
+}
+@media (max-width: 560px) {
+  .bar {
+    gap: 7px;
+  }
+  button {
+    width: 32px;
+  }
+  a {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .bar,
+  output,
+  .total {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header,
+  .bar {
+    transition: none;
+  }
+}
