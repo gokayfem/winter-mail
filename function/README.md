@@ -18,7 +18,7 @@ The function traces the camera ray through analytic solids, solves the connectin
 
 ## Use it in a fragment shader
 
-Use GLSL ES 3.00 with high precision floats and integers. Paste [winter-mail.glsl](../winter-mail-function.glsl) unmodified above your entry point. For a Shadertoy Image tab set all four channels to None and append this adapter.
+Use GLSL ES 3.00 with high precision floats and integers. Paste [winter-mail-function.glsl](../winter-mail-function.glsl) unmodified above your entry point. For a Shadertoy Image tab set all four channels to None and append this adapter.
 
 ```glsl
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
